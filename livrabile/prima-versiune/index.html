@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CăminUP · prototip demo SYSUP 2026</title>
+<meta name="description" content="Prototip demonstrativ pentru campania HIPOLITECH „Un loc în cămin poate schimba un destin!”. Nu se fac plăți.">
+<meta name="theme-color" content="#0b2a5b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --navy:#0b2a5b; --navy2:#13396f; --red:#c8102e; --bg:#f3f5f9; --card:#fff;
+  --ink:#1b2333; --muted:#5b6578; --line:#dfe4ee; --ok:#1f7a4d; --warn:#b45309; --err:#c8102e;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:84px}
+a{color:var(--navy)}
+.demo{position:sticky;top:0;z-index:50;background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:13px;padding:7px 10px;letter-spacing:.2px}
+header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:#fff}
+.logo span b{color:#ff6b80}
+.btn-reset{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:0 14px}
+section.page{display:none;padding:18px 0 10px}
+section.page.on{display:block}
+h1{font-size:28px;line-height:1.15;margin:6px 0 8px;color:var(--navy)}
+h2{font-size:22px;margin:4px 0 6px;color:var(--navy)}
+h3{font-size:17px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(11,42,91,.04)}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border:0;padding:22px 18px 18px;position:relative;overflow:hidden}
+.hero h1{color:#fff}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.hero p{color:#dbe4f3;margin:6px 0}
+.hero svg{position:absolute;right:-6px;bottom:-4px;opacity:.22;width:150px}
+.slogan{font-weight:700;color:#fff;font-size:17px;margin-top:10px!important}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat .v{font-size:22px;font-weight:800;color:var(--navy);line-height:1.1}
+.stat .l{font-size:13.5px;color:var(--muted);margin-top:4px}
+.src{font-size:12px;color:var(--muted);margin-top:6px}
+.src a{color:var(--muted)}
+.cta{display:grid;gap:10px;margin:14px 0}
+.big{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:17px;font-weight:700;color:var(--navy);cursor:pointer;text-decoration:none}
+.big:hover,.big:focus{border-color:var(--navy)}
+.big .ico{font-size:24px;width:40px;height:40px;border-radius:12px;background:#eaf0fa;display:grid;place-items:center;flex:none}
+.big small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+.why li{margin:6px 0}
+.why b{color:var(--navy)}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:15px}
+.hint{font-weight:400;color:var(--muted);font-size:13px}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid #c9d1df;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(11,42,91,.12)}
+input.bad,select.bad{border-color:var(--err);background:#fff6f7}
+.err{color:var(--err);font-size:14px;font-weight:600;margin-top:5px;display:none}
+.err.on{display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1.5px solid #c9d1df;background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer;min-height:44px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.primary{display:block;width:100%;margin-top:16px;background:var(--red);color:#fff;border:0;border-radius:12px;padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;min-height:52px}
+.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:46px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result{display:none;border-left:5px solid var(--navy)}
+.result.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.kpi{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1}
+.bar{height:16px;border-radius:999px;background:#e5e9f1;overflow:hidden;margin:10px 0 4px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#e2475f);width:0;transition:width .5s ease;min-width:3px}
+.note{background:#fff8e6;border:1px solid #f3dca2;color:#6b4b06;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.safe{background:#eef7f1;border:1px solid #bfe0cc;color:#174d33;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.tabs{display:flex;gap:6px;margin:12px 0 8px;flex-wrap:wrap}
+.msg{white-space:pre-wrap;background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions a,.actions button{flex:1 1 140px;text-align:center;text-decoration:none}
+.wa{background:#1f8f4e!important;border-color:#1f8f4e!important;color:#fff!important}
+.li{background:#0a66c2!important;border-color:#0a66c2!important;color:#fff!important}
+.args{padding-left:20px;margin:6px 0}
+.args li{margin:6px 0}
+.tier{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.tier div{border:2px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;font-size:13px;color:var(--muted)}
+.tier div b{display:block;color:var(--navy);font-size:15px}
+.tier div.on{border-color:var(--red);background:#fff4f6;color:var(--ink)}
+.sim .field{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin:10px 0 0}
+.sim .field label{margin:0;font-size:14.5px}
+.sim .field input[type=number]{padding:9px 10px;text-align:right}
+.sim .field input[type=range]{grid-column:1/-1;padding:0;border:0;accent-color:var(--navy);height:26px;background:transparent;box-shadow:none}
+.sim .field .err{grid-column:1/-1}
+.sim h3{margin-top:14px;color:var(--navy)}
+table.res{width:100%;border-collapse:collapse;font-size:15px}
+table.res td{padding:8px 4px;border-bottom:1px solid var(--line)}
+table.res td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+table.res tr.sep td{padding-top:14px;font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy)}
+table.res tr.tot td{font-size:16.5px;color:var(--navy)}
+table.res tr.promis td:last-child{color:var(--warn)}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--navy);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 14px}
+footer{max-width:760px;margin:10px auto 0;padding:16px 14px 20px;color:var(--muted);font-size:12.5px;text-align:center}
+footer a{color:var(--muted);word-break:break-all}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;font-size:11.5px;font-weight:600;color:var(--muted);text-decoration:none;min-height:58px;justify-content:center}
+nav.bottom a .i{font-size:20px;line-height:1}
+nav.bottom a.on{color:var(--red)}
+.hide{display:none!important}
+@media (min-width:700px){
+  h1{font-size:34px}
+  .cta{grid-template-columns:1fr 1fr 1fr}
+  .big{flex-direction:column;align-items:flex-start}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="demo" role="status">DEMO: nu se fac plăți, sumele sunt ilustrative</div>
+<header>
+  <a class="logo" href="#acasa" aria-label="CăminUP acasă">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="20" rx="2" fill="#fff"/><path d="M3 11 16 3l13 8" stroke="#c8102e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#0b2a5b"><rect x="9" y="13" width="4" height="4" rx="1"/><rect x="19" y="13" width="4" height="4" rx="1"/><rect x="9" y="20" width="4" height="4" rx="1"/><rect x="14" y="21" width="4" height="8" rx="1"/><rect x="19" y="20" width="4" height="4" rx="1"/></g></svg>
+    <span>Cămin<b>UP</b></span>
+  </a>
+  <button class="btn-reset" id="reset" type="button">↺ Repetă testul</button>
+</header>
+
+<main>
+<!-- 0. ACASA -->
+<section class="page on" id="p-acasa">
+  <div class="card hero">
+    <span class="tag">Campania Fundației HIPOLITECH</span>
+    <h1>„Un loc în cămin poate schimba un destin!”</h1>
+    <p>Fundația Universității POLITEHNICA din București strânge contribuții private pentru un nou cămin studențesc, destinat prioritar <b>studenților cu rezultate academice deosebite</b> și <b>celor care au nevoie de sprijin financiar</b>: spații moderne de locuire, studiu și comunitate.</p>
+    <p class="slogan">Absolvenții de ieri. Căminul studenților de mâine.</p>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#fff"><rect x="20" y="30" width="80" height="90"/></g><g fill="#0b2a5b"><rect x="30" y="40" width="12" height="10"/><rect x="54" y="40" width="12" height="10"/><rect x="78" y="40" width="12" height="10"/><rect x="30" y="60" width="12" height="10"/><rect x="54" y="60" width="12" height="10"/><rect x="78" y="60" width="12" height="10"/><rect x="30" y="80" width="12" height="10"/><rect x="78" y="80" width="12" height="10"/><rect x="52" y="92" width="16" height="28"/></g></svg>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">1.250.000 lei</div><div class="l">Prima etapă: proiectare, avize și autorizații</div><div class="src">Estimare publicată de Fundație</div></div>
+    <div class="stat"><div class="v">100.000.000 lei</div><div class="l">Valoarea estimată a investiției totale</div><div class="src">Estimare publicată de Fundație</div></div>
+    <div class="stat"><div class="v">250.000 lei</div><div class="l">Țintă de exercițiu, 6 luni (contribuții brute)</div><div class="src">Ipoteză de concurs, nu țintă aprobată</div></div>
+    <div class="stat"><div class="v">15.000 lei</div><div class="l">Buget maxim al campaniei</div><div class="src">Ipoteză de concurs</div></div>
+  </div>
+  <p class="src" style="margin-top:-4px">Valorile de concurs nu sunt bugete aprobate, rezultate previzionate sau angajamente ale Fundației. Detaliile tehnice ale căminului pot evolua pe parcursul proiectării. Sursa cifrelor despre proiect: <a href="https://fundatia.upb.ro/proiecte-si-evenimente/un-loc-in-camin-poate-schimba-un-destin/" target="_blank" rel="noopener">pagina oficială a campaniei</a>.</p>
+
+  <h2 style="margin-top:18px">Cu ce vrei să începi?</h2>
+  <div class="cta">
+    <a class="big" href="#absolventi"><span class="ico">🎓</span><span>Sunt absolvent<small>Calculează contribuția promoției tale</small></span></a>
+    <a class="big" href="#companii"><span class="ico">🏢</span><span>Reprezint o companie<small>Vezi cum s-ar potrivi o sponsorizare</small></span></a>
+    <a class="big" href="#simulator"><span class="ico">📊</span><span>Simulator campanie<small>Scenarii financiare pe 6 luni</small></span></a>
+  </div>
+
+  <div class="card why">
+    <h3>De ce contează</h3>
+    <ul>
+      <li>La UPB: <b>15.412 cereri de cazare</b> pentru <b>13.050 de locuri</b> în cămine. <span class="src">Studiu ANOSR, citat de Antena 3</span></li>
+      <li>În București sunt <b>până la 5 studenți pe un loc de cămin</b>: aproximativ 200.000 de studenți și puțin peste 37.000 de locuri în cămine publice și private. <span class="src">Euronews</span></li>
+      <li>Fără loc la cămin, chiria e mult mai mare: o garsonieră în București costă în medie <b>~400 €/lună</b>. <span class="src">ZF / imobiliare.ro</span></li>
+      <li>În căminele vechi stau adesea <b>3-4 studenți</b> împreună, de multe ori fără baie proprie. <span class="src">Euronews, Antena 3</span></li>
+    </ul>
+    <p class="src">Cifre din presă, din ani diferiți; sunt context, nu date ale Fundației.</p>
+  </div>
+
+  <div class="safe">✓ Ce NU promitem: o donație nu cumpără un loc sau o cameră, nu dă drept de cazare și nu promitem deduceri fiscale. Orice contribuție se adaugă la obiectivul comun de finanțare.</div>
+</section>
+
+<!-- 1+2. ABSOLVENTI -->
+<section class="page" id="p-absolventi">
+  <h2>🎓 Provocarea Promoției</h2>
+  <p class="lead">Află cât ar putea aduna promoția ta pentru prima etapă a căminului. Sumele sunt exclusiv demonstrative; nu se face nicio plată.</p>
+  <form class="card" id="f-promo" novalidate>
+    <label for="fac">Facultatea absolvită</label>
+    <select id="fac"><option value="">Alege facultatea…</option></select>
+    <div class="err" data-for="fac"></div>
+
+    <label for="an">Anul absolvirii <span class="hint">(1950 - <span class="yr"></span>)</span></label>
+    <input id="an" type="number" inputmode="numeric" placeholder="ex. 2012">
+    <div class="err" data-for="an"></div>
+
+    <label for="suma">Suma demonstrativă de persoană (lei)</label>
+    <div class="chips" id="sumaChips">
+      <button type="button" class="chip" data-v="50">50</button>
+      <button type="button" class="chip on" data-v="100">100</button>
+      <button type="button" class="chip" data-v="200">200</button>
+    </div>
+    <input id="suma" type="text" inputmode="decimal" value="100" placeholder="sau scrie altă sumă">
+    <div class="err" data-for="suma"></div>
+
+    <label for="colegi">Câți colegi de promoție participă? <span class="hint">(1 - 1.000)</span></label>
+    <input id="colegi" type="number" inputmode="numeric" placeholder="ex. 40">
+    <div class="err" data-for="colegi"></div>
+
+    <button class="primary" type="submit">Calculează contribuția promoției</button>
+  </form>
+
+  <div class="card result" id="r-promo" aria-live="polite">
+    <div class="src">Rezultat demonstrativ, nu o donație</div>
+    <div class="kpi" id="rp-total">0 lei</div>
+    <div id="rp-sub" style="color:var(--muted)"></div>
+    <div class="bar" aria-hidden="true"><i id="rp-bar"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span id="rp-pct">0%</span><span>din 1.250.000 lei (prima etapă)</span></div>
+    <p id="rp-n" style="font-weight:700;margin:12px 0 0"></p>
+    <div class="note">Aceasta este o sumă exprimată ca intenție, într-un scenariu. Nu înseamnă bani încasați.</div>
+  </div>
+
+  <div class="card result" id="r-msg">
+    <h3>📣 Mesaj de ambasador pentru colegii tăi</h3>
+    <p class="lead" style="margin:0">Alege tonul. Textul pornește de la șabloane verificate, cu date doar din sursa oficială.</p>
+    <div class="tabs" id="tonuri">
+      <button type="button" class="chip on" data-t="prietenos">Prietenos</button>
+      <button type="button" class="chip" data-t="formal">Formal</button>
+      <button type="button" class="chip" data-t="scurt">Scurt (WhatsApp)</button>
+    </div>
+    <div class="msg" id="msgText"></div>
+    <div class="actions">
+      <button type="button" class="secondary" id="copy">📋 Copiază</button>
+      <a class="secondary wa" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="secondary li" id="shareLi" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="safe">✓ Mesajele sunt verificate automat: nu promitem camere, locuri garantate sau deduceri fiscale.</div>
+  </div>
+</section>
+
+<!-- 3+4. COMPANII -->
+<section class="page" id="p-companii">
+  <h2>🏢 Potrivire sponsori</h2>
+  <p class="lead">Spune-ne câteva lucruri despre companie și primești o prezentare adaptată. Folosește un nume fictiv: este un prototip.</p>
+  <form class="card" id="f-comp" novalidate>
+    <label for="cnume">Numele companiei <span class="hint">(fictiv)</span></label>
+    <input id="cnume" type="text" placeholder="ex. TechNova SRL" maxlength="60">
+    <div class="err" data-for="cnume"></div>
+
+    <label for="cdom">Domeniul</label>
+    <select id="cdom">
+      <option value="">Alege domeniul…</option>
+      <option value="it">IT și software</option>
+      <option value="energie">Energie</option>
+      <option value="constructii">Construcții și arhitectură</option>
+      <option value="auto">Auto și industrie</option>
+      <option value="telecom">Telecom</option>
+      <option value="bancar">Bancar și financiar</option>
+      <option value="altul">Alt domeniu</option>
+    </select>
+    <div class="err" data-for="cdom"></div>
+
+    <label for="cmar">Mărimea companiei</label>
+    <select id="cmar">
+      <option value="">Alege mărimea…</option>
+      <option value="mica">Mică (sub 50 de angajați)</option>
+      <option value="medie">Medie (50-250 de angajați)</option>
+      <option value="mare">Mare (peste 250 de angajați)</option>
+    </select>
+    <div class="err" data-for="cmar"></div>
+
+    <label for="cob">Obiectivul principal</label>
+    <select id="cob">
+      <option value="">Alege obiectivul…</option>
+      <option value="recrutare">Recrutare de talente</option>
+      <option value="csr">Responsabilitate socială (CSR)</option>
+      <option value="brand">Imagine de angajator</option>
+      <option value="angajati">Implicarea angajaților</option>
+    </select>
+    <div class="err" data-for="cob"></div>
+
+    <button class="primary" type="submit">Generează prezentarea</button>
+  </form>
+
+  <div class="card result" id="r-comp" aria-live="polite">
+    <div class="src">Prezentare demonstrativă · companie fictivă · nu există sponsorizări confirmate</div>
+    <h3 id="rc-title" style="margin-top:6px"></h3>
+    <p style="margin:4px 0 0;font-weight:700">De ce s-ar potrivi:</p>
+    <ol class="args" id="rc-args"></ol>
+    <p style="margin:12px 0 0;font-weight:700">Nivel orientativ de contribuție</p>
+    <div class="tier" id="rc-tier">
+      <div data-k="mica"><b>Susținător</b>5.000 lei</div>
+      <div data-k="medie"><b>Partener</b>10.000 lei</div>
+      <div data-k="mare"><b>Partener principal</b>25.000+ lei</div>
+    </div>
+    <p style="margin:6px 0 0"><b>Vizibilitate pe care Fundația ar putea-o propune:</b> <span id="rc-viz"></span></p>
+    <div class="note">Nivelurile și vizibilitatea sunt propuneri de discutat cu Fundația, nu promisiuni. Contribuția se adaugă la obiectivul comun de finanțare. Regimul fiscal al sponsorizării se verifică direct cu Fundația; nu îl promitem aici.</div>
+  </div>
+
+  <form class="card result" id="f-disc" novalidate>
+    <h3>📅 Cere o discuție (demo)</h3>
+    <p class="lead" style="margin:0">Completează cu date fictive. Nimic nu se salvează și nimic nu se trimite.</p>
+    <label for="dnume">Nume și prenume <span class="hint">(fictiv)</span></label>
+    <input id="dnume" type="text" placeholder="ex. Ana Popescu">
+    <div class="err" data-for="dnume"></div>
+    <label for="drol">Rolul în companie</label>
+    <select id="drol">
+      <option value="">Alege rolul…</option>
+      <option>HR / Recrutare</option><option>Employer Branding</option><option>CSR</option><option>Management</option><option>Altul</option>
+    </select>
+    <div class="err" data-for="drol"></div>
+    <label for="demail">Email <span class="hint">(fictiv)</span></label>
+    <input id="demail" type="email" inputmode="email" placeholder="ex. ana@technova-demo.ro">
+    <div class="err" data-for="demail"></div>
+    <label for="dint">Interval preferat</label>
+    <select id="dint">
+      <option value="">Alege intervalul…</option>
+      <option>Săptămâna aceasta</option><option>Săptămâna viitoare</option><option>Luna aceasta</option>
+    </select>
+    <div class="err" data-for="dint"></div>
+    <button class="primary" type="submit">Trimite cererea (demo)</button>
+    <div class="safe hide" id="discOk">✓ <b>Demo: datele NU au fost trimise nicăieri.</b> Într-o campanie reală, cererea ar ajunge la Fundație. Pentru contactul real, folosește pagina oficială:
+      <div class="actions"><a class="secondary" href="https://fundatia.upb.ro/proiecte-si-evenimente/un-loc-in-camin-poate-schimba-un-destin/" target="_blank" rel="noopener">Pagina oficială a Fundației →</a></div>
+    </div>
+  </form>
+</section>
+
+<!-- 5. SIMULATOR -->
+<section class="page sim" id="p-simulator">
+  <h2>📊 Simulator campanie (6 luni)</h2>
+  <p class="lead">Schimbă ipotezele și vezi cum se modifică rezultatele. Valorile implicite = scenariul de referință din modelul nostru Excel. Toate cifrele sunt ipoteze, nu rezultate.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Scenarii rapide</h3>
+    <div class="scen">
+      <button type="button" class="secondary" data-s="ref">Referință</button>
+      <button type="button" class="secondary" data-s="don30">Donație −30%</button>
+      <button type="button" class="secondary" data-s="sp2">Sponsori ÷2</button>
+      <button type="button" class="secondary" data-s="pes">Pesimist</button>
+    </div>
+    <div class="src" id="scenLbl">Scenariu activ: Referință</div>
+  </div>
+
+  <div class="card" id="simForm">
+    <h3>Absolvenți</h3>
+    <div id="g-abs"></div>
+    <h3>Companii</h3>
+    <div id="g-comp"></div>
+    <h3>Costuri</h3>
+    <div id="g-cost"></div>
+  </div>
+
+  <div class="card" aria-live="polite">
+    <h3 style="margin-top:0">Rezultate</h3>
+    <div class="err" id="simErr" style="margin-bottom:8px"></div>
+    <table class="res" id="simRes"></table>
+    <div class="bar" style="margin-top:14px"><i id="simBar"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span id="simPct">0%</span><span>din ținta de 250.000 lei (încasat)</span></div>
+    <div class="note hide" id="simWarn"></div>
+    <p class="src">Formule: donații = donatori × donație medie · sponsorizări = sponsori × sponsorizare medie · brut = donații + sponsorizări · net = brut − cost campanie · conversie = donatori / persoane contactate. Sponsorizările promise sunt afișate separat de cele încasate.</p>
+  </div>
+</section>
+
+<!-- 6. INTREBARI -->
+<section class="page" id="p-intrebari">
+  <h2>❓ Transparență și întrebări</h2>
+  <p class="lead">Răspunsuri doar din informațiile publice ale campaniei. Unde nu avem informația, o spunem.</p>
+  <details><summary>Ce este căminul?</summary><p>Un nou cămin studențesc al POLITEHNICII București, cu spații moderne de locuire, studiu și comunitate. Fundația HIPOLITECH a publicat două estimări: <b>1.250.000 lei</b> pentru proiectare, avize și autorizații și <b>100.000.000 lei</b> ca valoare estimată a investiției. Detaliile tehnice pot evolua pe parcursul proiectării.</p></details>
+  <details><summary>Pentru cine este?</summary><p>Conform prezentării publice, prioritar pentru studenții cu rezultate academice deosebite și pentru studenții care au nevoie de sprijin financiar.</p></details>
+  <details><summary>Donația îmi dă un loc în cămin?</summary><p><b>Nu.</b> Donațiile nu conferă drepturi de cazare și nu sunt rezervări sau achiziții. Orice contribuție se adaugă la obiectivul comun de finanțare.</p></details>
+  <details><summary>Este deductibilă fiscal?</summary><p>Nu promitem acest lucru. Regulile fiscale aplicabile trebuie verificate direct cu Fundația înainte de orice decizie.</p></details>
+  <details><summary>De ce să donez, dacă există și investiții publice în cazare?</summary><p>Cererea de locuri depășește oferta: la UPB, studiul ANOSR citat de Antena 3 arată 15.412 cereri pentru 13.050 de locuri. Campania Fundației strânge contribuții private pentru proiectul ei de cămin.</p></details>
+  <details><summary>Unde pot dona sau sponsoriza real?</summary><p>Această aplicație este un prototip și nu primește bani. Informațiile oficiale și modul real de susținere sunt pe pagina Fundației:</p><p><a class="secondary" style="display:inline-block;text-decoration:none" href="https://fundatia.upb.ro/proiecte-si-evenimente/un-loc-in-camin-poate-schimba-un-destin/" target="_blank" rel="noopener">Pagina oficială a campaniei →</a></p></details>
+  <details><summary>Am altă întrebare</summary><p>Dacă informația nu este pe pagina oficială, nu o avem nici noi și nu o inventăm. Pentru orice altă întrebare, contactați Fundația prin pagina oficială a campaniei.</p></details>
+</section>
+</main>
+
+<footer>
+  Sursa: <a href="https://fundatia.upb.ro/proiecte-si-evenimente/un-loc-in-camin-poate-schimba-un-destin/" target="_blank" rel="noopener">fundatia.upb.ro/proiecte-si-evenimente/un-loc-in-camin-poate-schimba-un-destin/</a><br>
+  Prototip demo SYSUP 2026 · echipa CăminUP · nu este un site oficial al Fundației · nu se fac plăți și nu se colectează date
+</footer>
+
+<nav class="bottom" aria-label="Navigare">
+  <a href="#acasa" data-p="acasa"><span class="i">🏠</span>Acasă</a>
+  <a href="#absolventi" data-p="absolventi"><span class="i">🎓</span>Absolvenți</a>
+  <a href="#companii" data-p="companii"><span class="i">🏢</span>Companii</a>
+  <a href="#simulator" data-p="simulator"><span class="i">📊</span>Simulator</a>
+  <a href="#intrebari" data-p="intrebari"><span class="i">❓</span>Întrebări</a>
+</nav>
+
+<script>
+"use strict";
+/* ---------- Constante (din cerințele concursului) ---------- */
+const CFG = {
+  ETAPA1: 1250000, TOTAL: 100000000, TINTA: 250000, BUGET: 15000,
+  SURSA: "https://fundatia.upb.ro/proiecte-si-evenimente/un-loc-in-camin-poate-schimba-un-destin/",
+  AN_MIN: 1950, AN_MAX: new Date().getFullYear(),
+  SUMA_MAX: 1000000, COLEGI_MAX: 1000
+};
+const FACULTATI = [
+  "Inginerie Electrică","Energetică","Automatică și Calculatoare",
+  "Electronică, Telecomunicații și Tehnologia Informației","Inginerie Mecanică și Mecatronică",
+  "Inginerie Industrială și Robotică","Ingineria Sistemelor Biotehnice","Transporturi",
+  "Inginerie Aerospațială","Ingineria și Știința Materialelor","Chimie Aplicată și Știința Materialelor",
+  "Inginerie în Limbi Străine","Științe Aplicate","Inginerie Medicală",
+  "Antreprenoriat, Ingineria și Managementul Afacerilor"
+];
+
+/* ---------- Utilitare ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const nf = new Intl.NumberFormat("ro-RO", {maximumFractionDigits: 0});
+const nf2 = new Intl.NumberFormat("ro-RO", {maximumFractionDigits: 2});
+const lei = v => nf.format(Math.round(v)) + " lei";
+const pct = v => nf2.format(v) + "%";
+const num = s => { const t = String(s).trim().replace(/\s/g,"").replace(/\./g,"").replace(",", "."); return t === "" ? NaN : Number(t); };
+
+/* Filtru anti-exagerare: niciun text generat nu are voie să conțină aceste formulări */
+const INTERZIS = /camer[aăe]|loc(ul)? garantat|rezerv[aăe]|deductibil|cărămid|cumpără un loc/i;
+function verificaText(t){ return !INTERZIS.test(t); }
+
+function setErr(id, msg){
+  const el = document.getElementById(id), e = document.querySelector(`.err[data-for="${id}"]`);
+  if (el) el.classList.toggle("bad", !!msg);
+  if (e) { e.textContent = msg ? "⚠ " + msg : ""; e.classList.toggle("on", !!msg); }
+  return !msg;
+}
+
+/* ---------- Navigare ---------- */
+const PAGES = ["acasa","absolventi","companii","simulator","intrebari"];
+function route(){
+  const p = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "acasa";
+  $$("section.page").forEach(s => s.classList.toggle("on", s.id === "p-" + p));
+  $$("nav.bottom a").forEach(a => a.classList.toggle("on", a.dataset.p === p));
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- 1. Provocarea Promoției ---------- */
+$("#fac").insertAdjacentHTML("beforeend", FACULTATI.map(f => `<option>${f}</option>`).join("") + `<option>Altă facultate / alt centru UPB</option>`);
+$$(".yr").forEach(e => e.textContent = CFG.AN_MAX);
+$$("#sumaChips .chip").forEach(b => b.addEventListener("click", () => {
+  $$("#sumaChips .chip").forEach(x => x.classList.remove("on")); b.classList.add("on");
+  $("#suma").value = b.dataset.v; setErr("suma", "");
+}));
+$("#suma").addEventListener("input", () => $$("#sumaChips .chip").forEach(x => x.classList.toggle("on", x.dataset.v === $("#suma").value.trim())));
+
+let promo = null;
+function valPromo(){
+  let ok = true;
+  const fac = $("#fac").value;
+  ok = setErr("fac", fac ? "" : "Alege facultatea.") && ok;
+
+  const anS = $("#an").value.trim(), an = Number(anS);
+  ok = setErr("an", anS === "" ? "Completează anul absolvirii." :
+       (!Number.isInteger(an) || an < CFG.AN_MIN || an > CFG.AN_MAX) ? `Anul trebuie să fie între ${CFG.AN_MIN} și ${CFG.AN_MAX}.` : "") && ok;
+
+  const sS = $("#suma").value.trim(), s = num(sS);
+  ok = setErr("suma", sS === "" ? "Completează suma demonstrativă." :
+       Number.isNaN(s) ? "Suma trebuie să fie un număr (ex. 100)." :
+       s <= 0 ? "Suma trebuie să fie mai mare decât 0." :
+       s > CFG.SUMA_MAX ? "Suma maximă în demo este 1.000.000 lei." : "") && ok;
+
+  const cS = $("#colegi").value.trim(), c = Number(cS);
+  ok = setErr("colegi", cS === "" ? "Completează numărul de colegi." :
+       (!Number.isInteger(c) || c < 1 || c > CFG.COLEGI_MAX) ? "Numărul de colegi trebuie să fie între 1 și 1.000." : "") && ok;
+
+  return ok ? {fac, an, suma: s, colegi: c} : null;
+}
+$("#f-promo").addEventListener("submit", e => {
+  e.preventDefault();
+  promo = valPromo();
+  if (!promo){ $("#r-promo").classList.remove("on"); $("#r-msg").classList.remove("on"); const b = document.querySelector("#f-promo .bad"); if (b) b.focus(); return; }
+  const total = promo.suma * promo.colegi;
+  const p = total / CFG.ETAPA1 * 100;
+  const n = Math.ceil(CFG.ETAPA1 / total);
+  $("#rp-total").textContent = lei(total);
+  $("#rp-sub").textContent = `${promo.colegi} ${promo.colegi === 1 ? "coleg" : "colegi"} × ${lei(promo.suma)} · promoția ${promo.an}, ${promo.fac}`;
+  $("#rp-pct").textContent = pct(p);
+  $("#rp-bar").style.width = Math.min(100, p) + "%";
+  $("#rp-n").textContent = p >= 100
+    ? "Într-un astfel de scenariu, promoția ta ar acoperi singură estimarea pentru prima etapă."
+    : `Ar fi nevoie de ${nf.format(n)} promoții ca a ta pentru a acoperi estimarea de 1.250.000 lei a primei etape.`;
+  $("#r-promo").classList.add("on");
+  renderMsg();
+  $("#r-msg").classList.add("on");
+  $("#r-promo").scrollIntoView({behavior:"smooth", block:"start"});
+});
+["fac","an","suma","colegi"].forEach(id => document.getElementById(id).addEventListener("input", () => setErr(id, "")));
+
+/* ---------- 2. Mesaj de ambasador ---------- */
+let ton = "prietenos";
+const SABLOANE = {
+  prietenos: p => `Salut, colegi de la ${p.fac} (promoția ${p.an})! 👋\n\nFundația Politehnicii, HIPOLITECH, strânge fonduri pentru un nou cămin studențesc, gândit prioritar pentru studenții cu rezultate foarte bune și pentru cei care au nevoie de sprijin financiar.\n\nPrima etapă (proiectare, avize și autorizații) are o estimare publică de 1.250.000 lei. Dacă ne strângem ${p.colegi} din promoție, contribuția noastră s-ar adăuga la obiectivul comun de finanțare.\n\nDetaliile oficiale sunt aici: ${CFG.SURSA}`,
+  formal: p => `Stimați colegi, absolvenți ai ${p.facF}, promoția ${p.an},\n\nFundația Universității POLITEHNICA din București (HIPOLITECH) desfășoară campania „Un loc în cămin poate schimba un destin!”, pentru construirea unui nou cămin studențesc destinat prioritar studenților performanți și celor cu nevoi reale de sprijin.\n\nEtapa inițială, proiectarea și obținerea avizelor și autorizațiilor, este estimată de Fundație la 1.250.000 lei. Vă invit să consultați informațiile oficiale și să analizați dacă doriți să contribuiți la obiectivul comun de finanțare:\n${CFG.SURSA}`,
+  scurt: p => `Promoția ${p.an}, ${p.fac}: Fundația Politehnicii strânge fonduri pentru un nou cămin studențesc (prima etapă: 1.250.000 lei, proiectare și avize). Detalii oficiale: ${CFG.SURSA}`
+};
+function renderMsg(){
+  if (!promo) return;
+  const alta = promo.fac.startsWith("Altă");
+  let t = SABLOANE[ton]({...promo, fac: alta ? "Politehnica București" : promo.fac, facF: alta ? "POLITEHNICII București" : "Facultății de " + promo.fac});
+  if (!verificaText(t)) t = "Mesajul nu a trecut verificarea de formulări interzise și nu a fost afișat.";
+  $("#msgText").textContent = t;
+  $("#shareWa").href = "https://wa.me/?text=" + encodeURIComponent(t);
+  $("#shareLi").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(CFG.SURSA);
+}
+$$("#tonuri .chip").forEach(b => b.addEventListener("click", () => {
+  $$("#tonuri .chip").forEach(x => x.classList.remove("on")); b.classList.add("on"); ton = b.dataset.t; renderMsg();
+}));
+$("#copy").addEventListener("click", async () => {
+  const t = $("#msgText").textContent;
+  try { await navigator.clipboard.writeText(t); }
+  catch { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  $("#copy").textContent = "✓ Copiat"; setTimeout(() => $("#copy").textContent = "📋 Copiază", 1600);
+});
+
+/* ---------- 3. Potrivire sponsori ---------- */
+const DOM = {
+  it: ["Studenții UPB de la calculatoare, electronică și automatică sunt o parte importantă din viitorii specialiști IT; un cămin modern înseamnă condiții mai bune de studiu pentru ei.", "IT și software"],
+  energie: ["Energia are nevoie de ingineri electricieni și energeticieni; companiile din domeniu pot sprijini direct condițiile în care se formează acești studenți.", "Energie"],
+  constructii: ["Un proiect de cămin este un proiect de construcție vizibil; o companie din domeniu își asociază expertiza cu un obiectiv concret al comunității academice.", "Construcții"],
+  auto: ["Industria auto recrutează ingineri mecanici, de transporturi și de robotică, adică exact profilurile formate la Politehnică.", "Auto și industrie"],
+  telecom: ["Telecomunicațiile depind de absolvenții de electronică și telecomunicații; sprijinul pentru cămin arată investiție în generațiile viitoare din domeniu.", "Telecom"],
+  bancar: ["Băncile angajează tot mai mulți ingineri și specialiști în date; sprijinul pentru studenții cu nevoi reale de sprijin se aliniază cu programele de educație financiară și incluziune.", "Bancar și financiar"],
+  altul: ["Politehnica formează ingineri pentru aproape toate industriile; un cămin pentru studenți performanți și pentru cei cu nevoi de sprijin are impact în toată comunitatea.", "Alt domeniu"]
+};
+const OB = {
+  recrutare: ["Asocierea cu un proiect pentru studenți performanți poate face compania mai cunoscută printre viitorii absolvenți.", "o prezentare a companiei la un eveniment pentru studenți organizat împreună cu Fundația"],
+  csr: ["Proiectul are un scop clar, cifre publice și o sursă oficială, ceea ce face raportarea de responsabilitate socială ușor de documentat.", "mențiunea companiei în raportul public al campaniei"],
+  brand: ["Sprijinul pentru accesul la educație este un mesaj de angajator ușor de înțeles, fără a exagera impactul.", "logo-ul companiei într-o secțiune de susținători, dacă Fundația decide astfel"],
+  angajati: ["Angajații, mulți dintre ei absolvenți ai Politehnicii, pot fi implicați în propria campanie internă de contribuții.", "o campanie internă pentru angajați, cu materiale puse la dispoziție de Fundație"]
+};
+const MAR = {
+  mica: "Un nivel de pornire de 5.000 lei permite unei companii mici să se implice fără un angajament mare.",
+  medie: "Nivelul de 10.000 lei corespunde ipotezei de sponsorizare medie din modelul nostru financiar.",
+  mare: "O companie mare poate avea un rol de partener principal, cu o contribuție orientativă de peste 25.000 lei."
+};
+$("#f-comp").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = $("#cnume").value.trim(), d = $("#cdom").value, m = $("#cmar").value, o = $("#cob").value;
+  let ok = setErr("cnume", n === "" ? "Completează numele companiei (poate fi fictiv)." : n.length < 2 ? "Numele e prea scurt." : "");
+  ok = setErr("cdom", d ? "" : "Alege domeniul.") && ok;
+  ok = setErr("cmar", m ? "" : "Alege mărimea companiei.") && ok;
+  ok = setErr("cob", o ? "" : "Alege obiectivul.") && ok;
+  if (!ok){ $("#r-comp").classList.remove("on"); $("#f-disc").classList.remove("on"); return; }
+  const args = [DOM[d][0], OB[o][0], MAR[m]].filter(verificaText);
+  $("#rc-title").textContent = `Prezentare pentru ${n} · ${DOM[d][1]}`;
+  $("#rc-args").innerHTML = args.map(a => `<li>${a}</li>`).join("");
+  $$("#rc-tier div").forEach(x => x.classList.toggle("on", x.dataset.k === m));
+  $("#rc-viz").textContent = OB[o][1] + ".";
+  $("#r-comp").classList.add("on"); $("#f-disc").classList.add("on");
+  $("#r-comp").scrollIntoView({behavior:"smooth", block:"start"});
+});
+["cnume","cdom","cmar","cob","dnume","drol","demail","dint"].forEach(id => document.getElementById(id).addEventListener("input", () => setErr(id, "")));
+
+/* ---------- 4. Cerere de discuție (demo, nu trimite nimic) ---------- */
+$("#f-disc").addEventListener("submit", e => {
+  e.preventDefault();
+  const em = $("#demail").value.trim();
+  let ok = setErr("dnume", $("#dnume").value.trim() ? "" : "Completează numele (poate fi fictiv).");
+  ok = setErr("drol", $("#drol").value ? "" : "Alege rolul.") && ok;
+  ok = setErr("demail", em === "" ? "Completează emailul." : !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em) ? "Adresa de email nu este validă (ex. nume@firma.ro)." : "") && ok;
+  ok = setErr("dint", $("#dint").value ? "" : "Alege intervalul.") && ok;
+  $("#discOk").classList.toggle("hide", !ok);
+});
+
+/* ---------- 5. Simulator ---------- */
+const SIM = [
+  {k:"contactati", g:"abs", l:"Absolvenți contactați (bază eligibilă)", v:25000, min:0, max:100000, step:500},
+  {k:"convAbs", g:"abs", l:"Rata de conversie absolvenți (%)", v:2, min:0, max:100, step:0.1, pct:true},
+  {k:"donMed", g:"abs", l:"Donație medie (lei)", v:100, min:0, max:5000, step:10},
+  {k:"companii", g:"comp", l:"Companii abordate", v:200, min:0, max:2000, step:10},
+  {k:"convComp", g:"comp", l:"Rata de conversie companii (%)", v:10, min:0, max:100, step:0.5, pct:true},
+  {k:"spMed", g:"comp", l:"Sponsorizare medie (lei)", v:10000, min:0, max:100000, step:500},
+  {k:"incasare", g:"comp", l:"% din sponsorizările promise încasate în 6 luni", v:80, min:0, max:100, step:5, pct:true},
+  {k:"cost", g:"cost", l:"Cost total campanie (lei)", v:15000, min:0, max:30000, step:500},
+  {k:"costAbs", g:"cost", l:"din care pe canale pentru absolvenți (lei)", v:5500, min:0, max:30000, step:500}
+];
+const SCEN = {
+  ref: {n:"Referință", s:{}},
+  don30: {n:"Donație medie −30% (70 lei)", s:{donMed:70}},
+  sp2: {n:"Sponsori ÷2 (10 sponsori)", s:{convComp:5}},
+  pes: {n:"Pesimist (donație −30% și sponsori ÷2)", s:{donMed:70, convComp:5}}
+};
+SIM.forEach(f => {
+  $("#g-" + f.g).insertAdjacentHTML("beforeend",
+    `<div class="field"><label for="s-${f.k}">${f.l}</label><input id="s-${f.k}" type="number" inputmode="decimal" step="${f.step}" value="${f.v}"><input type="range" id="r-${f.k}" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.v}" aria-label="${f.l}"><div class="err" data-for="s-${f.k}"></div></div>`);
+  const n = document.getElementById("s-" + f.k), r = document.getElementById("r-" + f.k);
+  r.addEventListener("input", () => { n.value = r.value; markCustom(); calc(); });
+  n.addEventListener("input", () => { if (n.value !== "" && !isNaN(n.value)) r.value = n.value; markCustom(); calc(); });
+});
+function markCustom(){ $("#scenLbl").textContent = "Scenariu activ: personalizat"; }
+function setScen(key){
+  SIM.forEach(f => { const v = SCEN[key].s[f.k] ?? f.v; document.getElementById("s-" + f.k).value = v; document.getElementById("r-" + f.k).value = v; });
+  $("#scenLbl").textContent = "Scenariu activ: " + SCEN[key].n;
+  calc();
+}
+$$("[data-s]").forEach(b => b.addEventListener("click", () => setScen(b.dataset.s)));
+
+function calc(){
+  const v = {}; let ok = true;
+  SIM.forEach(f => {
+    const raw = document.getElementById("s-" + f.k).value.trim(), x = Number(raw);
+    let m = "";
+    if (raw === "") m = "Câmp gol: completează o valoare.";
+    else if (Number.isNaN(x)) m = "Valoarea trebuie să fie un număr.";
+    else if (x < 0) m = "Valoarea nu poate fi negativă.";
+    else if (f.pct && x > 100) m = "Procentul nu poate depăși 100%.";
+    ok = setErr("s-" + f.k, m) && ok;
+    v[f.k] = x;
+  });
+  if (ok && v.costAbs > v.cost){ ok = setErr("s-costAbs", "Cheltuielile pe canale pentru absolvenți nu pot depăși costul total."); }
+  $("#simErr").textContent = ok ? "" : "⚠ Corectează câmpurile marcate cu roșu. Rezultatele nu sunt calculate până atunci.";
+  $("#simErr").classList.toggle("on", !ok);
+  $("#simRes").style.opacity = ok ? 1 : .3;
+  if (!ok) return;
+
+  const donatori = Math.round(v.contactati * v.convAbs / 100);
+  const donatii = donatori * v.donMed;
+  const sponsori = Math.round(v.companii * v.convComp / 100);
+  const spPromis = sponsori * v.spMed;
+  const spIncasat = spPromis * v.incasare / 100;
+  const brutPromis = donatii + spPromis;
+  const brutIncasat = donatii + spIncasat;
+  const netPromis = brutPromis - v.cost;
+  const netIncasat = brutIncasat - v.cost;
+  const cpd = donatori > 0 ? v.costAbs / donatori : null;
+  const cpc = (donatori + sponsori) > 0 ? v.cost / (donatori + sponsori) : null;
+  const pIncasat = brutIncasat / CFG.TINTA * 100;
+  const pPromis = brutPromis / CFG.TINTA * 100;
+  const pondereComp = brutPromis > 0 ? spPromis / brutPromis * 100 : 0;
+
+  const R = (l, x, cls="") => `<tr class="${cls}"><td>${l}</td><td>${x}</td></tr>`;
+  $("#simRes").innerHTML =
+    R("Absolvenți", "", "sep") +
+    R("Donatori confirmați (contactați × conversie)", nf.format(donatori)) +
+    R("Donații individuale", lei(donatii)) +
+    R("Companii", "", "sep") +
+    R("Sponsori (companii × conversie)", nf.format(sponsori)) +
+    R("Sponsorizări promise", lei(spPromis), "promis") +
+    R("Sponsorizări încasate în 6 luni", lei(spIncasat)) +
+    R("Total", "", "sep") +
+    R("Contribuții brute promise", lei(brutPromis), "promis") +
+    R("Contribuții brute încasate", lei(brutIncasat), "tot") +
+    R("Cost campanie", "− " + lei(v.cost)) +
+    R("Fonduri nete (promis)", lei(netPromis), "promis") +
+    R("Fonduri nete (încasat)", lei(netIncasat), "tot") +
+    R("Indicatori", "", "sep") +
+    R("Cost per donator individual", cpd === null ? "n/a (0 donatori)" : nf2.format(cpd) + " lei") +
+    R("Cost per contributor (donatori + sponsori)", cpc === null ? "n/a" : nf2.format(cpc) + " lei") +
+    R("Ponderea companiilor în brutul promis", pct(pondereComp)) +
+    R("% din ținta de 250.000 lei (promis / încasat)", pct(pPromis) + " / " + pct(pIncasat));
+
+  $("#simBar").style.width = Math.min(100, pIncasat) + "%";
+  $("#simPct").textContent = pct(pIncasat);
+  const w = [];
+  if (v.cost > CFG.BUGET) w.push(`Costul campaniei depășește bugetul maxim al concursului (${lei(CFG.BUGET)}).`);
+  if (netIncasat < 0) w.push("Fondurile nete încasate sunt negative: campania ar costa mai mult decât aduce.");
+  if (brutIncasat < CFG.TINTA) w.push(`Lipsesc ${lei(CFG.TINTA - brutIncasat)} încasați până la ținta de exercițiu.`);
+  $("#simWarn").innerHTML = w.map(x => "⚠ " + x).join("<br>");
+  $("#simWarn").classList.toggle("hide", !w.length);
+}
+
+/* ---------- Repetă testul ---------- */
+$("#reset").addEventListener("click", () => {
+  $$("form").forEach(f => f.reset());
+  $$(".err").forEach(e => { e.textContent = ""; e.classList.remove("on"); });
+  $$(".bad").forEach(e => e.classList.remove("bad"));
+  $$(".result").forEach(r => r.classList.remove("on"));
+  $("#discOk").classList.add("hide");
+  $$("#sumaChips .chip").forEach(x => x.classList.toggle("on", x.dataset.v === "100"));
+  $("#suma").value = "100";
+  promo = null; ton = "prietenos";
+  $$("#tonuri .chip").forEach(x => x.classList.toggle("on", x.dataset.t === "prietenos"));
+  setScen("ref");
+  location.hash = "#acasa"; route();
+});
+
+setScen("ref");
+route();
+</script>
+</body>
+</html>
