@@ -1,6 +1,6 @@
 # CăminUP
 
-**Finalists, Start Your StartUP 2026** (Politehnica University of Bucharest, team code SYSUPE015CA).
+> 🏁 **Finalists, Start Your StartUP 2026** at Politehnica University of Bucharest (team code SYSUPE015CA). Built in a single day, from idea to a live product.
 
 **Live: [caminup.vercel.app](https://caminup.vercel.app)**
 
