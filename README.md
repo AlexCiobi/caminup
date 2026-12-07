@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CăminUP
 
-## Getting Started
+**Finalists, Start Your StartUP 2026** (Politehnica University of Bucharest, team code SYSUPE015CA).
 
-First, run the development server:
+**Live: [caminup.vercel.app](https://caminup.vercel.app)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![CăminUP](public/img/hero_h.jpg)
+
+The challenge was the HIPOLITECH Foundation campaign *„Un loc în cămin poate schimba un destin!”*: raise support for the new Politehnica Bucharest student dorm from graduates and companies. In one day, our team of four built the campaign: the financial model, the strategy, the poster, the pitch, and this web app.
+
+## What the app does
+
+- **For graduates** (`/absolventi`): why a dorm place changes a student's path, and how to give back
+- **For companies** (`/companii`): sponsorship packages and what a company gets in return
+- **Simulator** (`/simulator`): see what your donation covers, in dorm places and student months
+- **The project and FAQ** (`/proiect`, `/intrebari`)
+- 3D props (react-three-fiber), an animated journey made with Remotion, and a dorm film rendered on our own GPU
+
+## Stack
+
+Next.js 16, React, Tailwind CSS 4, react-three-fiber, Remotion, deployed on Vercel.
+
+## Repository
+
+```
+src/app/          pages
+src/components/   UI, 3D props, Remotion journey, simulator and sponsor tools
+src/lib/data.ts   campaign numbers
+livrabile/        what we handed in: prototype PDF with test cases, QR code, first single-file version
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run locally: `npm install && npm run dev`, then open http://localhost:3000.
