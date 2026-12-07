@@ -12,7 +12,7 @@ The challenge was the HIPOLITECH Foundation campaign *„Un loc în cămin poate
 
 - **For graduates** (`/absolventi`): why a dorm place changes a student's path, and how to give back
 - **For companies** (`/companii`): sponsorship packages and what a company gets in return
-- **Simulator** (`/simulator`): see what your donation covers, in dorm places and student months
+- **Simulator** (`/simulator`): the 6-month campaign financial model; change the assumptions and see the net funds raised, with input checks
 - **The project and FAQ** (`/proiect`, `/intrebari`)
 - 3D props (react-three-fiber), an animated journey made with Remotion, and a dorm film rendered on our own GPU
 
